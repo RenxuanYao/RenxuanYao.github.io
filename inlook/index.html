@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>inlook — Native macOS Mail Reader</title>
+  <meta name="description" content="inlook is a lightweight, privacy-focused native macOS email reader built with SwiftUI." />
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: rgba(255, 255, 255, 0.03);
+      --panel-border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #34d399;
+      --accent-dim: rgba(52, 211, 153, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 56px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--panel-border);
+      font-size: 14px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 40px;
+      line-height: 1.15;
+      margin: 0 0 16px;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0 0 40px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h2 {
+      font-size: 16px;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .section {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .section h2 {
+      font-size: 18px;
+      margin: 0 0 10px;
+    }
+    .section p, .section li {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--panel-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="./" class="brand">inlook<span>_</span></a>
+      <div class="nav-links">
+        <a href="./" class="active">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="../">Renxuan Yao</a>
+      </div>
+    </nav>
+
+    <span class="badge">macOS Native App</span>
+    <h1>inlook</h1>
+    <p class="lead">
+      A fast, lightweight, local-first email reader for macOS. Read unified or per-account inboxes, search offline, and keep all mail data strictly on your own device.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Unified Inbox</h2>
+        <p>Connect multiple Gmail, Google Workspace, iCloud, and standard IMAP accounts and browse them together or individually.</p>
+      </div>
+      <div class="card">
+        <h2>Local-First Privacy</h2>
+        <p>No developer servers or cloud relays. Your Mac connects directly to your mail provider over TLS, and credentials live in macOS Keychain.</p>
+      </div>
+      <div class="card">
+        <h2>Fast Offline Search</h2>
+        <p>Locally cached messages and attachments are indexed in SQLite for instant keyboard-driven reading and search.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Google Account Integration</h2>
+      <p>
+        inlook supports signing in with Google OAuth 2.0 to read and synchronize your Gmail or Google Workspace inbox via encrypted IMAP (<code>imap.gmail.com:993</code>) without storing your Google password. Access is limited to reading emails, syncing read/unread and spam states, and verifying your email address.
+      </p>
+      <p>
+        For full details on how data is handled, see our <a href="./privacy.html">Privacy Policy</a> and <a href="./terms.html">Terms of Service</a>.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Support &amp; Contact</h2>
+      <p>
+        If you have any questions, feedback, or support requests regarding inlook, please contact the developer at
+        <a href="mailto:usa784056885@gmail.com">usa784056885@gmail.com</a>.
+      </p>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 inlook &middot; Renxuan Yao</span>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="mailto:usa784056885@gmail.com">Contact</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
